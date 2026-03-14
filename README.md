@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Manager Application
 
-## Getting Started
+A full-stack task management application built using Next.js, MongoDB, and JWT authentication.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- User Registration & Login
+- JWT Authentication
+- HTTP-only cookie security
+- CRUD Task Management
+- Pagination
+- Task filtering by status
+- Task search
+- Protected routes
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Frontend:
+- Next.js
+- Tailwind CSS
+- Lucide React Icons
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Backend:
+- Next.js API Routes
+- JWT Authentication
+- bcrypt password hashing
 
-## Learn More
+Database:
+- MongoDB Atlas
+- Mongoose
 
-To learn more about Next.js, take a look at the following resources:
+Deployment:
+- Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+POST /api/auth/register  
+POST /api/auth/login  
+POST /api/auth/logout  
 
-## Deploy on Vercel
+GET /api/tasks  
+POST /api/tasks  
+PUT /api/tasks/:id  
+DELETE /api/tasks/:id  
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Setup
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Clone repository
