@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { taskSchema } from "@/utils/validation";
 
+// Creates a new task for the authenticated user.
 export async function POST(req: Request) {
   try {
     const cookieStore = await cookies();
@@ -51,6 +52,7 @@ export async function POST(req: Request) {
   }
 }
 
+// Returns a paginated task list for the authenticated user with optional filters.
 export async function GET(req: Request) {
   try {
     const cookieStore = await cookies();

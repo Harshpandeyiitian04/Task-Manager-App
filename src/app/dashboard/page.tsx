@@ -11,8 +11,8 @@ interface Task {
     status: string
 }
 
+// Renders the dashboard with task creation, editing, deletion, and logout actions.
 export default function Dashboard() {
-
     const router = useRouter()
 
     const [tasks, setTasks] = useState<Task[]>([])
@@ -21,6 +21,7 @@ export default function Dashboard() {
     const [status, setStatus] = useState("pending")
     const [editingTask, setEditingTask] = useState<Task | null>(null)
 
+    // Fetches tasks from the API and stores them in component state.
     const loadTasks = async () => {
         const res = await fetch("/api/tasks")
         const data = await res.json()
@@ -31,8 +32,8 @@ export default function Dashboard() {
         loadTasks()
     }, [])
 
+    // Creates a new task from form values and refreshes the task list.
     const createTask = async () => {
-
         if (!title) return alert("Task title required")
 
         await fetch("/api/tasks", {
@@ -48,10 +49,9 @@ export default function Dashboard() {
         loadTasks()
     }
 
+    // Deletes a task by ID and reloads the latest task list.
     const deleteTask = async (id: string) => {
-
         try {
-
             const res = await fetch(`/api/tasks/${id}`, {
                 method: "DELETE"
             })
@@ -60,15 +60,13 @@ export default function Dashboard() {
             console.log(data)
 
             loadTasks()
-
         } catch (err) {
             console.log(err)
         }
-
     }
 
+    // Updates the currently selected task and resets the edit form state.
     const updateTask = async () => {
-
         if (!editingTask) return
 
         await fetch(`/api/tasks/${editingTask._id}`, {
@@ -89,38 +87,27 @@ export default function Dashboard() {
         setStatus("pending")
 
         loadTasks()
-
     }
 
+    // Logs the user out and sends them back to the login page.
     const logout = async () => {
-
         await fetch("/api/auth/logout", { method: "POST" })
         router.push("/login")
-
     }
 
     return (
-
         <div className="min-h-screen bg-gradient-to-br from-blue-100 via-white to-purple-100 py-10 px-6">
-
             <div className="max-w-4xl mx-auto">
-
-                {/* Header */}
-
                 <div className="flex justify-between items-center mb-8">
-
                     <div className="flex items-center gap-2">
-
                         <ListTodo size={28} className="text-blue-600" />
 
                         <h1 className="text-3xl font-bold text-gray-800">
                             Task Dashboard
                         </h1>
-
                     </div>
 
                     <div className="flex gap-3">
-
                         <button
                             onClick={() => router.push("/tasks")}
                             className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg"
@@ -135,15 +122,10 @@ export default function Dashboard() {
                             <LogOut size={16} />
                             Logout
                         </button>
-
                     </div>
-
                 </div>
 
-                {/* Create Task Card */}
-
                 <div className="bg-white rounded-xl shadow p-6 mb-8 border text-gray-700">
-
                     <h2 className="font-semibold mb-4 text-lg">
                         Create New Task
                     </h2>
@@ -193,24 +175,17 @@ export default function Dashboard() {
                                 Cancel
                             </button>
                         )}
-
                     </div>
                 </div>
 
-                {/* Task List */}
-
                 {tasks.length === 0 && (
-
                     <div className="text-center text-gray-500 mt-10">
                         No tasks yet. Create your first task 🚀
                     </div>
-
                 )}
 
                 <div className="space-y-4">
-
                     {tasks.map((task) => {
-
                         const statusColor =
                             task.status === "completed"
                                 ? "bg-green-100 text-green-700"
@@ -219,14 +194,11 @@ export default function Dashboard() {
                                     : "bg-gray-100 text-gray-700"
 
                         return (
-
                             <div
                                 key={task._id}
                                 className="bg-white rounded-xl shadow border p-5 flex justify-between items-center "
                             >
-
                                 <div>
-
                                     <h3 className="font-semibold text-lg text-gray-400">
                                         {task.title}
                                     </h3>
@@ -238,11 +210,9 @@ export default function Dashboard() {
                                     <span className={`text-xs px-2 py-1 rounded ${statusColor}`}>
                                         {task.status}
                                     </span>
-
                                 </div>
 
                                 <div className="flex gap-2">
-
                                     <button
                                         onClick={() => {
                                             setEditingTask(task)
@@ -263,21 +233,12 @@ export default function Dashboard() {
                                         <Trash2 size={14} />
                                         Delete
                                     </button>
-
                                 </div>
-
                             </div>
-
                         )
-
                     })}
-
                 </div>
-
             </div>
-
         </div>
-
     )
-
 }

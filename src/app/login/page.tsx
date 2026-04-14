@@ -4,8 +4,8 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react"
 
+// Renders the login form and redirects authenticated users to the dashboard.
 export default function Login() {
-
     const router = useRouter()
 
     const [email, setEmail] = useState("")
@@ -14,8 +14,8 @@ export default function Login() {
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState("")
 
+    // Submits login credentials to the API and handles success or failure states.
     const handleSubmit = async (e: any) => {
-
         e.preventDefault()
         setLoading(true)
         setError("")
@@ -36,13 +36,9 @@ export default function Login() {
     }
 
     return (
-
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-white to-purple-100">
-
             <div className="w-full max-w-md">
-
                 <div className="bg-white shadow-xl rounded-2xl p-8 border">
-
                     <h1 className="text-3xl font-bold text-center mb-2">
                         Welcome Back
                     </h1>
@@ -58,11 +54,7 @@ export default function Login() {
                     )}
 
                     <form onSubmit={handleSubmit} className="space-y-4 text-black">
-
-                        {/* Email */}
-
                         <div className="relative">
-
                             <Mail
                                 className="absolute left-3 top-3 text-gray-400"
                                 size={18}
@@ -76,13 +68,9 @@ export default function Login() {
                                 className="w-full border rounded-lg p-2 pl-10 focus:ring-2 focus:ring-blue-400 outline-none"
                                 required
                             />
-
                         </div>
 
-                        {/* Password */}
-
                         <div className="relative">
-
                             <Lock
                                 className="absolute left-3 top-3 text-gray-400"
                                 size={18}
@@ -104,45 +92,28 @@ export default function Login() {
                             >
                                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                             </button>
-
                         </div>
-
-                        {/* Login Button */}
 
                         <button
                             disabled={loading}
                             className="w-full bg-green-600 hover:bg-green-700 text-white rounded-lg py-2 font-medium flex justify-center items-center gap-2 transition"
                         >
-
                             {loading && <Loader2 className="animate-spin" size={18} />}
-
                             {loading ? "Logging in..." : "Login"}
-
                         </button>
-
                     </form>
 
-                    {/* Footer */}
-
                     <p className="text-sm text-center text-gray-500 mt-6">
-
                         Don't have an account?
-
                         <span
                             onClick={() => router.push("/register")}
                             className="text-blue-600 cursor-pointer ml-1 font-medium"
                         >
                             Register
                         </span>
-
                     </p>
-
                 </div>
-
             </div>
-
         </div>
-
     )
-
 }

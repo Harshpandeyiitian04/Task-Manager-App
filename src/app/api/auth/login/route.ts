@@ -4,6 +4,7 @@ import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 import { generateToken } from "@/lib/auth";
 
+// Authenticates a user with email and password, then sets a session token cookie.
 export async function POST(req: Request) {
   try {
     const { email, password } = await req.json();

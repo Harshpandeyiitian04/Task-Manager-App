@@ -4,6 +4,7 @@ import Task from "@/models/Task";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 
+// Updates a specific task that belongs to the authenticated user.
 export async function PUT(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
@@ -40,6 +41,7 @@ export async function PUT(
   }
 }
 
+// Deletes a specific task that belongs to the authenticated user.
 export async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> },

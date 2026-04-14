@@ -12,6 +12,7 @@ if (!cached) {
   cached = (global as any).mongoose = { conn: null, promise: null };
 }
 
+// Connects to MongoDB once and reuses the cached connection across requests.
 export async function connectDB() {
   if (cached.conn) {
     return cached.conn;

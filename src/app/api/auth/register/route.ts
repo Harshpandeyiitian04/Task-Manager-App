@@ -4,6 +4,7 @@ import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 import { registerSchema } from "@/utils/validation";
 
+// Registers a new user after validating input and hashing the password.
 export async function POST(req: Request) {
   try {
     const body = await req.json();

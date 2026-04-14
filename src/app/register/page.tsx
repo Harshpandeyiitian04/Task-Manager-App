@@ -4,8 +4,8 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { User, Mail, Lock, Loader2 } from "lucide-react"
 
+// Renders the registration form and routes new users to login on success.
 export default function Register() {
-
     const router = useRouter()
 
     const [form, setForm] = useState({
@@ -17,6 +17,7 @@ export default function Register() {
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState("")
 
+    // Updates registration form fields as the user types.
     const handleChange = (e: any) => {
         setForm({
             ...form,
@@ -24,8 +25,8 @@ export default function Register() {
         })
     }
 
+    // Submits registration data to the API and handles success or error state.
     const handleSubmit = async (e: any) => {
-
         e.preventDefault()
         setLoading(true)
         setError("")
@@ -46,13 +47,9 @@ export default function Register() {
     }
 
     return (
-
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-white to-purple-100">
-
             <div className="w-full max-w-md">
-
                 <div className="bg-white shadow-xl rounded-2xl p-8 border">
-
                     <h1 className="text-3xl font-bold text-center mb-2">
                         Create Account
                     </h1>
@@ -68,11 +65,7 @@ export default function Register() {
                     )}
 
                     <form onSubmit={handleSubmit} className="space-y-4 text-black">
-
-                        {/* Name */}
-
                         <div className="relative">
-
                             <User className="absolute left-3 top-3 text-gray-400" size={18} />
 
                             <input
@@ -82,13 +75,9 @@ export default function Register() {
                                 onChange={handleChange}
                                 required
                             />
-
                         </div>
 
-                        {/* Email */}
-
                         <div className="relative">
-
                             <Mail className="absolute left-3 top-3 text-gray-400" size={18} />
 
                             <input
@@ -99,13 +88,9 @@ export default function Register() {
                                 onChange={handleChange}
                                 required
                             />
-
                         </div>
 
-                        {/* Password */}
-
                         <div className="relative">
-
                             <Lock className="absolute left-3 top-3 text-gray-400" size={18} />
 
                             <input
@@ -116,45 +101,28 @@ export default function Register() {
                                 onChange={handleChange}
                                 required
                             />
-
                         </div>
-
-                        {/* Button */}
 
                         <button
                             disabled={loading}
                             className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-2 font-medium flex justify-center items-center gap-2 transition"
                         >
-
                             {loading && <Loader2 className="animate-spin" size={18} />}
-
                             {loading ? "Creating account..." : "Register"}
-
                         </button>
-
                     </form>
 
-                    {/* Footer */}
-
                     <p className="text-sm text-center text-gray-500 mt-6">
-
                         Already have an account?
-
                         <span
                             onClick={() => router.push("/login")}
                             className="text-blue-600 cursor-pointer ml-1 font-medium"
                         >
                             Login
                         </span>
-
                     </p>
-
                 </div>
-
             </div>
-
         </div>
-
     )
-
 }

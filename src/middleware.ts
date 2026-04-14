@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+// Protects dashboard routes by redirecting unauthenticated users to login.
 export function middleware(request: NextRequest) {
   const token = request.cookies.get("token");
 
